@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/dairva/:file", "destination": "/:file" },
+    { "source": "/fruvia/:file", "destination": "/:file" }
+  ]
+}
