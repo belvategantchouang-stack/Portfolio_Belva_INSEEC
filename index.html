@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belva Tegantchouang — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off: #F7F0F8;
+  --paper: #EDE4F3;
+  --ink: #1A1A2E;
+  --ink2: #2D2D4A;
+  --muted: #8A86A0;
+  --terra: #C85FA0;
+  --terra-light: #D97BBB;
+  --terra-pale: #F7E0F1;
+  --sage: #5B8FC9;
+  --sage-pale: #D8E9F7;
+  --border: rgba(200,95,160,0.15);
+  --shadow: 0 4px 32px rgba(91,143,201,0.1);
+  --shadow-lg: 0 20px 60px rgba(200,95,160,0.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+#cur{position:fixed;width:8px;height:8px;background:var(--terra);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s;mix-blend-mode:multiply;}
+#cur-ring{position:fixed;width:32px;height:32px;border:1.5px solid rgba(200,95,160,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+body.hov #cur{width:14px;height:14px;}
+body.hov #cur-ring{width:50px;height:50px;border-color:var(--terra);}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:72px;background:rgba(253,250,247,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:box-shadow .3s;}
+nav::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--terra),var(--sage),var(--terra-pale));}
+nav.sc{box-shadow:var(--shadow);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--terra);letter-spacing:.04em;text-decoration:none;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:400;transition:color .3s;position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--terra);transition:width .3s;}
+.nav-links a:hover{color:var(--terra);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{padding:10px 22px;background:var(--terra);color:#fff;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;text-decoration:none;border-radius:2px;transition:background .3s,transform .2s;font-family:'Jost',sans-serif;}
+.nav-cta:hover{background:var(--terra-light);transform:translateY(-1px);}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:110px 60px 80px;position:relative;overflow:hidden;}
+.hbg1{position:absolute;top:-80px;right:-80px;width:520px;height:520px;background:radial-gradient(ellipse,rgba(200,95,160,0.10) 0%,transparent 68%);border-radius:50%;pointer-events:none;animation:floatA 10s ease-in-out infinite;}
+.hbg2{position:absolute;bottom:-60px;left:5%;width:340px;height:340px;background:radial-gradient(ellipse,rgba(122,145,128,0.07) 0%,transparent 68%);border-radius:50%;pointer-events:none;animation:floatB 13s ease-in-out infinite;}
+.hero-vline{position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(200,95,160,0.12),transparent);pointer-events:none;}
+.hero-left{position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;background:var(--terra-pale);border-radius:100px;font-size:11px;font-weight:500;color:var(--terra);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fadeUp .7s ease .1s forwards;}
+.hero-badge span{width:6px;height:6px;background:var(--terra);border-radius:50%;animation:pulse 2s infinite;}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,5.5vw,5.5rem);font-weight:300;line-height:1.05;margin-bottom:6px;opacity:0;animation:fadeUp .7s ease .25s forwards;}
+.hero-name em{font-style:italic;color:var(--terra);display:block;font-weight:400;}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.95rem,1.8vw,1.25rem);color:var(--muted);margin-bottom:28px;opacity:0;animation:fadeUp .7s ease .4s forwards;}
+.hero-divider{width:48px;height:2px;background:linear-gradient(90deg,var(--terra),var(--terra-pale));margin-bottom:28px;border-radius:2px;opacity:0;animation:fadeUp .7s ease .5s forwards;}
+.hero-desc{font-size:14.5px;line-height:1.9;color:var(--ink2);max-width:430px;margin-bottom:44px;opacity:0;animation:fadeUp .7s ease .6s forwards;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease .75s forwards;}
+.btn-primary{padding:14px 30px;background:var(--terra);color:#fff;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;text-decoration:none;border-radius:2px;transition:background .3s,transform .25s,box-shadow .25s;font-family:'Jost',sans-serif;box-shadow:0 4px 20px rgba(200,95,160,0.32);}
+.btn-primary:hover{background:var(--terra-light);transform:translateY(-3px);box-shadow:0 8px 28px rgba(200,95,160,0.38);}
+.btn-ghost{padding:14px 30px;border:1.5px solid var(--border);color:var(--ink2);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;text-decoration:none;border-radius:2px;transition:border-color .3s,color .3s,background .3s;font-family:'Jost',sans-serif;}
+.btn-ghost:hover{border-color:var(--terra);color:var(--terra);background:var(--terra-pale);}
+.hero-right{display:flex;justify-content:center;align-items:center;position:relative;z-index:2;opacity:0;animation:fadeRight .9s ease .3s forwards;}
+.hero-card{width:340px;background:var(--off);border:1px solid var(--border);border-radius:6px;padding:40px 36px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);}
+.hero-card::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(200,95,160,0.13) 0%,transparent 70%);}
+.hcd{position:absolute;top:18px;right:18px;width:44px;height:44px;border-top:1.5px solid var(--terra);border-right:1.5px solid var(--terra);opacity:.35;}
+.hcd2{position:absolute;bottom:18px;left:18px;width:44px;height:44px;border-bottom:1.5px solid var(--terra);border-left:1.5px solid var(--terra);opacity:.35;}
+.hero-avatar{width:80px;height:80px;background:var(--paper);border:2px solid var(--terra-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--terra);font-weight:700;}
+.hc-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:4px;}
+.hc-role{font-size:12px;color:var(--muted);margin-bottom:20px;letter-spacing:.06em;}
+.hc-stats{display:flex;gap:0;border-top:1px solid var(--border);padding-top:20px;}
+.stat{flex:1;text-align:center;}
+.stat+.stat{border-left:1px solid var(--border);}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;color:var(--terra);display:block;}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.hc-contacts{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.cline{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2);text-decoration:none;transition:color .25s;}
+.cline:hover{color:var(--terra);}
+.cico{width:28px;height:28px;background:var(--terra-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:fadeUp 1s ease 1.2s both;}
+.scroll-arrow{width:1px;height:40px;background:linear-gradient(to bottom,var(--terra),transparent);animation:scrollPulse 2s ease infinite;}
+.section{padding:110px 60px;}
+.section-alt{background:var(--off);}
+.section-intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:72px;gap:40px;}
+.sil{display:flex;align-items:center;gap:20px;}
+.s-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:300;color:var(--terra);opacity:.15;line-height:1;flex-shrink:0;}
+.s-label{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--terra);margin-bottom:6px;font-weight:500;}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3vw,2.7rem);font-weight:400;line-height:1.1;}
+.s-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);margin-left:24px;}
+.s-right{font-size:14px;line-height:1.8;color:var(--muted);max-width:300px;text-align:right;flex-shrink:0;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.about-p{font-size:15px;line-height:1.95;color:var(--ink2);margin-bottom:20px;}
+.about-nums{display:flex;gap:40px;margin-top:36px;padding-top:36px;border-top:1px solid var(--border);}
+.anum .n{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:300;color:var(--terra);line-height:1;}
+.anum .l{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+.reco-wrap{position:sticky;top:100px;}
+.reco-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:36px 32px;position:relative;box-shadow:var(--shadow);overflow:hidden;}
+.reco-card::before{content:'\201C';position:absolute;top:-8px;left:24px;font-family:'Playfair Display',serif;font-size:6rem;color:var(--terra);opacity:.1;line-height:1;pointer-events:none;}
+.reco-accent{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--terra),var(--terra-pale),transparent);}
+.reco-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;line-height:1.85;color:var(--ink2);margin-bottom:24px;}
+.reco-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.reco-tag{font-size:11px;padding:4px 12px;background:var(--terra-pale);border-radius:100px;color:var(--terra);letter-spacing:.06em;font-weight:500;}
+.reco-author{display:flex;align-items:center;gap:12px;}
+.reco-ava{width:42px;height:42px;background:var(--paper);border:1.5px solid var(--terra-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;color:var(--terra);font-weight:700;}
+.reco-name{font-size:13.5px;font-weight:500;}
+.reco-role{font-size:11px;color:var(--muted);}
+.reco-company{font-size:11px;color:var(--muted);margin-top:2px;}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:11px 22px;background:var(--off);border:1px solid var(--border);border-radius:2px;font-size:12px;font-weight:500;color:var(--ink2);text-decoration:none;letter-spacing:.08em;transition:all .25s;font-family:'Jost',sans-serif;}
+.dl-btn:hover{background:var(--terra-pale);border-color:var(--terra);color:var(--terra);}
+.exp-item{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:64px;position:relative;}
+.exp-item::after{content:'';position:absolute;left:199px;top:10px;bottom:-32px;width:1px;background:var(--border);}
+.exp-item:last-child::after{display:none;}
+.exp-date-col{text-align:right;padding-top:2px;}
+.exp-date{font-size:11px;letter-spacing:.14em;color:var(--terra);text-transform:uppercase;font-weight:500;line-height:1.5;}
+.exp-loc{font-size:11px;color:var(--muted);margin-top:4px;}
+.exp-content{padding-left:40px;position:relative;}
+.exp-dot{position:absolute;left:-5px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--white);border:2px solid var(--terra);box-shadow:0 0 0 3px var(--terra-pale);}
+.exp-item:first-child .exp-dot{background:var(--terra);}
+.exp-role{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;margin-bottom:4px;}
+.exp-company{font-size:13px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.exp-badge{font-size:10px;padding:2px 9px;background:var(--terra-pale);border-radius:100px;color:var(--terra);letter-spacing:.08em;}
+.exp-badge.reco{background:var(--sage-pale);color:var(--sage);}
+.exp-tasks{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.exp-tasks li{font-size:14px;line-height:1.7;color:var(--ink2);padding-left:18px;position:relative;}
+.exp-tasks li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--terra);}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.skill-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:28px 24px;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;}
+.skill-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--terra),transparent);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;}
+.skill-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(200,95,160,0.25);}
+.skill-card:hover::after{transform:scaleX(1);}
+.skill-ico{font-size:26px;margin-bottom:14px;display:block;}
+.skill-head{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--terra);margin-bottom:12px;}
+.skill-items{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.skill-items li{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:8px;}
+.skill-items li::before{content:'';flex-shrink:0;width:5px;height:5px;background:var(--terra-pale);border:1px solid var(--terra);border-radius:50%;}
+.tools-section{margin-top:56px;}
+.tools-label{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);margin-bottom:18px;font-weight:500;}
+.tools-wrap{display:flex;flex-wrap:wrap;gap:10px;}
+.tool-chip{padding:8px 18px;background:var(--white);border:1px solid var(--border);border-radius:100px;font-size:13px;color:var(--ink2);transition:all .25s;font-weight:300;}
+.tool-chip:hover{background:var(--terra-pale);border-color:var(--terra);color:var(--terra);}
+.attrs-section{margin-top:40px;}
+.attrs-grid{display:flex;flex-wrap:wrap;gap:12px;}
+.attr-pill{display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--off);border:1px solid var(--border);border-radius:100px;font-size:13px;color:var(--ink2);transition:all .25s;}
+.attr-pill:hover{background:var(--sage-pale);border-color:var(--sage);color:var(--sage);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.edu-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:30px 28px;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;}
+.edu-card.main{border-color:rgba(200,95,160,0.3);background:linear-gradient(135deg,rgba(200,95,160,0.04),var(--white));}
+.edu-card.main::before{content:'★ Rentrée 2027';position:absolute;top:14px;right:14px;font-size:10px;background:var(--terra-pale);color:var(--terra);padding:3px 10px;border-radius:100px;letter-spacing:.08em;font-weight:500;}
+.edu-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(200,95,160,0.3);}
+.edu-date{font-size:11px;color:var(--terra);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;font-weight:500;}
+.edu-degree{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:6px;line-height:1.35;}
+.edu-school{font-size:12.5px;color:var(--muted);margin-bottom:16px;}
+.edu-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.edu-tag{font-size:11px;padding:3px 10px;background:var(--off);border:1px solid var(--border);border-radius:100px;color:var(--muted);}
+.certs-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;margin:64px 0 24px;}
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.cert-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:22px 20px;display:flex;align-items:flex-start;gap:14px;transition:transform .25s,box-shadow .25s,border-color .25s;}
+.cert-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(196,114,90,0.25);}
+.cert-ico{font-size:22px;flex-shrink:0;margin-top:2px;}
+.cert-name{font-size:13.5px;font-weight:500;margin-bottom:4px;line-height:1.35;}
+.cert-date{font-size:11px;color:var(--muted);}
+.projects-section{background:var(--white);}
+.proj-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px;}
+.proj-filter{padding:8px 20px;background:var(--off);border:1px solid var(--border);border-radius:100px;font-size:12px;font-weight:400;color:var(--muted);cursor:pointer;transition:all .25s;font-family:'Jost',sans-serif;}
+.proj-filter:hover,.proj-filter.active{background:var(--terra-pale);border-color:var(--terra);color:var(--terra);font-weight:500;}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.proj-card{background:var(--off);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s;position:relative;}
+.proj-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(200,95,160,0.3);}
+.proj-img-wrap{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--paper);}
+.proj-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.proj-card:hover .proj-img-wrap img{transform:scale(1.06);}
+.proj-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,26,46,0.75) 0%,transparent 60%);opacity:0;transition:opacity .35s;display:flex;align-items:flex-end;padding:20px;}
+.proj-card:hover .proj-overlay{opacity:1;}
+.proj-overlay-tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,0.9);background:rgba(200,95,160,0.85);padding:4px 12px;border-radius:100px;}
+.proj-body{padding:22px 20px;}
+.proj-cat{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:7px;}
+.proj-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:8px;line-height:1.3;}
+.proj-desc{font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:14px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.proj-tag{font-size:10.5px;padding:3px 10px;background:var(--white);border:1px solid var(--border);border-radius:100px;color:var(--ink2);}
+.proj-card[data-cat].hidden{display:none;}
+.download-section{background:var(--paper);}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.reco-tabs{display:flex;gap:6px;margin-bottom:14px;}
+.reco-tab{flex:1;padding:10px 14px;background:var(--off);border:1px solid var(--border);border-radius:100px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .25s;}
+.reco-tab:hover{color:var(--terra);border-color:var(--terra-light);}
+.reco-tab.on{background:var(--terra);border-color:var(--terra);color:#fff;}
+.reco-card[hidden]{display:none;}
+.reco-card.fade-in{animation:recoIn .45s ease;}
+@keyframes recoIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.dl-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:36px 32px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+.dl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.dl-card-icon{font-size:36px;}
+.dl-card-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;}
+.dl-card-desc{font-size:14px;color:var(--muted);line-height:1.7;}
+.dl-card-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;background:var(--terra);color:#fff;border-radius:2px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .3s,transform .2s;font-family:'Jost',sans-serif;align-self:flex-start;box-shadow:0 4px 16px rgba(200,95,160,0.28);}
+.dl-card-btn:hover{background:var(--terra-light);transform:translateY(-2px);}
+.dl-note{font-size:11px;color:var(--muted);font-style:italic;}
+.contact-section{background:var(--white);}
+.contact-hero{text-align:center;max-width:600px;margin:0 auto 64px;}
+.contact-lead{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.4rem,2.5vw,1.9rem);color:var(--ink2);line-height:1.6;margin-bottom:24px;}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--terra-pale);border-radius:100px;font-size:12px;color:var(--terra);font-weight:500;letter-spacing:.08em;}
+.avail-dot{width:7px;height:7px;background:var(--terra);border-radius:50%;animation:pulse 2s infinite;}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px;margin:0 auto;}
+.contact-card{background:var(--off);border:1px solid var(--border);border-radius:6px;padding:24px 22px;display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);transition:all .3s;}
+.contact-card:hover{background:var(--terra-pale);border-color:var(--terra);transform:translateY(-3px);box-shadow:var(--shadow);}
+.contact-card-ico{width:44px;height:44px;background:var(--white);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.contact-card-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-bottom:3px;}
+.contact-card-val{font-size:13.5px;font-weight:400;}
+.avail-block{max-width:640px;margin:40px auto 0;background:var(--off);border:1px solid var(--border);border-radius:6px;padding:28px 28px;}
+.avail-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:14px;}
+.avail-rows{display:flex;flex-direction:column;gap:10px;}
+.avail-row{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--ink2);}
+.avail-ico{width:32px;height:32px;background:var(--terra-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.avail-row strong{color:var(--terra);}
+footer{padding:32px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--off);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--terra);font-weight:700;}
+.footer-copy{font-size:11.5px;color:var(--muted);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeRight{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+@keyframes floatA{0%,100%{transform:translate(0,0);}50%{transform:translate(-20px,15px);}}
+@keyframes floatB{0%,100%{transform:translate(0,0);}50%{transform:translate(15px,-20px);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.5);}}
+@keyframes scrollPulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-l{opacity:0;transform:translateX(-32px);transition:opacity .75s ease,transform .75s ease;}
+.reveal-l.visible{opacity:1;transform:translateX(0);}
+.reveal-r{opacity:0;transform:translateX(32px);transition:opacity .75s ease,transform .75s ease;}
+.reveal-r.visible{opacity:1;transform:translateX(0);}
+@keyframes safeShow{to{opacity:1;transform:none;}}
+.reveal,.reveal-l,.reveal-r{animation:safeShow 0s ease 2.5s forwards;}
+.d1{transition-delay:.12s!important;}.d2{transition-delay:.24s!important;}.d3{transition-delay:.36s!important;}
+@media(max-width:900px){
+  nav{padding:0 24px;}.nav-links,.nav-cta{display:none;}
+  .hero{grid-template-columns:1fr;padding:100px 24px 60px;}.hero-right{display:none;}
+  .section{padding:80px 24px;}
+  .about-grid,.skills-layout,.edu-grid,.dl-grid,.contact-grid{grid-template-columns:minmax(0,1fr);}
+  .dl-btn{white-space:normal;text-align:left;}
+  .about-nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px;}
+  .reco-tab{padding:10px 8px;font-size:10.5px;letter-spacing:.04em;}
+  .skills-layout{grid-template-columns:1fr 1fr;}
+  .certs-grid{grid-template-columns:1fr 1fr;}
+  .exp-item{grid-template-columns:1fr;gap:8px;}.exp-item::after{display:none;}
+  .exp-date-col{text-align:left;}.exp-content{padding-left:20px;}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:24px;}
+  .section-intro{flex-direction:column;gap:16px;}.s-right{text-align:left;}
+}
+@media(max-width:560px){.skills-layout,.certs-grid{grid-template-columns:1fr;}}
+/* ===== Bandeau compte à rebours ===== */
+:root{--cd-h:0px;}
+.countdown{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;padding:9px 60px;font-size:12.5px;letter-spacing:.04em;transition:transform .4s ease;}
+.countdown[hidden]{display:none;}
+.countdown.is-hidden{transform:translateY(-100%);}
+.cd-text{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;text-align:center;line-height:1.4;}
+.cd-time{font-variant-numeric:tabular-nums;background:var(--terra);color:#fff;padding:3px 10px;border-radius:100px;font-weight:500;letter-spacing:.06em;white-space:nowrap;}
+.cd-cta{color:var(--terra-pale);text-decoration:none;border-bottom:1px solid rgba(247,224,241,.5);font-weight:500;white-space:nowrap;transition:color .25s,border-color .25s;}
+.cd-cta:hover{color:#fff;border-color:#fff;}
+.cd-close{position:absolute;right:20px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.55);font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:4px;transition:color .25s;}
+.cd-close:hover{color:#fff;}
+nav{top:var(--cd-h);transition:box-shadow .3s,top .4s ease;}
+.hero{padding-top:calc(110px + var(--cd-h));}
+section[id]{scroll-margin-top:calc(72px + var(--cd-h));}
+/* ===== Numéros de section éditoriaux ===== */
+.s-num{font-size:5.5rem;font-style:italic;opacity:.28;letter-spacing:-.02em;}
+/* ===== Section Impact ===== */
+.section-dark{background:var(--ink);color:#fff;position:relative;overflow:hidden;}
+.section-dark::before{content:'';position:absolute;top:-120px;right:-120px;width:480px;height:480px;background:radial-gradient(circle,rgba(200,95,160,.22) 0%,transparent 65%);pointer-events:none;}
+.section-dark .s-num{color:var(--terra-light);opacity:.45;}
+.section-dark .s-label{color:var(--terra-light);}
+.section-dark .s-title{color:#fff;}
+.section-dark .s-rule{background:linear-gradient(90deg,rgba(255,255,255,.18),transparent);}
+.section-dark .s-right{color:rgba(255,255,255,.6);}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14);position:relative;}
+.impact-item{padding:40px 28px 8px 0;}
+.impact-item+.impact-item{padding-left:28px;border-left:1px solid rgba(255,255,255,.14);}
+.impact-num{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,4.6vw,4.2rem);font-weight:300;line-height:1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.impact-num em{font-style:italic;color:var(--terra-light);}
+.impact-lbl{margin-top:16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-light);font-weight:500;}
+.impact-desc{margin-top:10px;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.65);max-width:240px;}
+@media(max-width:900px){
+  .countdown{padding:8px 64px 8px 16px;font-size:11.5px;}
+  .cd-close{right:10px;}
+  .impact-grid{grid-template-columns:1fr 1fr;}
+  .impact-item{padding:32px 16px 24px 0;}
+  .impact-item+.impact-item{padding-left:0;border-left:0;}
+  .impact-item:nth-child(even){padding-left:16px;border-left:1px solid rgba(255,255,255,.14);}
+  .impact-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14);}
+  .s-num{font-size:4rem;}
+}
+@media(max-width:560px){.cd-long{display:none;}}
+@media(min-width:561px){.cd-short{display:none;}}
+/* ===== Fenêtre projet ===== */
+.proj-card{cursor:pointer;}
+.proj-card:focus-visible{outline:2px solid var(--terra);outline-offset:4px;}
+.proj-more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:500;}
+.proj-more::after{content:'→';transition:transform .25s;}
+.proj-card:hover .proj-more::after{transform:translateX(4px);}
+.pm{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:40px;background:rgba(26,26,46,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;}
+.pm.open{opacity:1;visibility:visible;}
+.pm-box{position:relative;width:min(1100px,100%);max-height:calc(100vh - 80px);background:var(--white);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(24px) scale(.98);transition:transform .4s ease;}
+.pm.open .pm-box{transform:none;}
+.pm-media{background:var(--paper);display:flex;align-items:center;justify-content:center;min-height:0;}
+.pm-media img{width:100%;height:100%;max-height:calc(100vh - 80px);object-fit:contain;display:block;}
+.pm-body{padding:48px 44px;overflow-y:auto;display:flex;flex-direction:column;}
+.pm-count{font-family:'Playfair Display',serif;font-style:italic;font-size:2.6rem;color:var(--terra);opacity:.3;line-height:1;margin-bottom:18px;}
+.pm-cat{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:10px;}
+.pm-title{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:400;line-height:1.2;margin-bottom:22px;}
+.pm-desc{font-size:14.5px;line-height:1.9;color:var(--ink2);margin-bottom:26px;}
+.pm-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
+.pm-tags span{font-size:11.5px;padding:5px 13px;background:var(--terra-pale);border-radius:100px;color:var(--terra);font-weight:500;}
+.pm-nav{margin-top:auto;display:flex;gap:10px;padding-top:24px;border-top:1px solid var(--border);}
+.pm-nav button{flex:1;padding:12px 16px;background:var(--off);border:1px solid var(--border);border-radius:2px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);cursor:pointer;transition:all .25s;}
+.pm-nav button:hover{background:var(--terra-pale);border-color:var(--terra);color:var(--terra);}
+.pm-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.15);transition:background .25s,color .25s,transform .25s;}
+.pm-close:hover{background:var(--terra);color:#fff;transform:rotate(90deg);}
+body.pm-lock{overflow:hidden;}
+/* Projet vedette + vidéo */
+.proj-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);}
+.proj-featured .proj-img-wrap{aspect-ratio:16/9;}
+.proj-featured .proj-body{display:flex;flex-direction:column;justify-content:center;padding:36px 40px;}
+.proj-featured .proj-title{font-size:1.45rem;}
+.proj-play{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;background:rgba(255,255,255,.94);border-radius:100px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.15);}
+.proj-play i{width:28px;height:28px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;padding-left:2px;}
+.pm-media{flex-direction:column;align-items:stretch;}
+.pm-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--paper);}
+.pm-stage img,.pm-stage video{width:100%;height:100%;max-height:calc(100vh - 80px);object-fit:contain;display:block;background:#000;}
+.pm-stage img{background:transparent;}
+.pm-gal{background:var(--off);border-top:1px solid var(--border);padding:12px 14px;}
+.pm-gal-lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:10px;}
+.pm-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;}
+.pm-thumbs button{flex:0 0 auto;width:78px;height:52px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--paper);position:relative;opacity:.65;transition:opacity .2s,border-color .2s;}
+.pm-thumbs button:hover{opacity:1;}
+.pm-thumbs button.on{border-color:var(--terra);opacity:1;}
+.pm-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
+.pm-thumbs .vid::after{content:'▶';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;background:rgba(26,26,46,.35);}
+.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{max-height:calc(100vh - 80px - 104px);}
+.pm-details h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:400;color:var(--ink);margin:22px 0 8px;}
+.pm-details h4:first-child{margin-top:0;}
+.pm-details p{font-size:14px;line-height:1.85;color:var(--ink2);}
+.pm-details strong{color:var(--ink);font-weight:500;}
+.pm-steps{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.pm-steps li{display:flex;gap:14px;font-size:14px;line-height:1.6;color:var(--ink2);padding:10px 14px;background:var(--off);border-left:2px solid var(--terra);border-radius:2px;}
+.pm-steps b{flex:0 0 62px;font-weight:500;color:var(--terra);font-variant-numeric:tabular-nums;}
+.pm-desc+.pm-details{margin-bottom:26px;}
+.pm-box.wide{width:min(1240px,100%);height:calc(100vh - 80px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);}
+.pm-stage.is-video{background:#14141f;}
+.pm-stage video{background:transparent;}
+.pm-media{min-width:0;}
+@media(max-width:900px){
+  .proj-featured{grid-template-columns:minmax(0,1fr);}
+  .proj-featured .proj-body{padding:24px;}
+  .pm-box,.pm-box.wide{display:block;height:100%;max-height:none;}
+  .pm-stage img,.pm-stage video,.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{height:auto;}
+  .pm-stage img,.pm-stage video,.pm-has-gal .pm-stage img,.pm-has-gal .pm-stage video{max-height:55vh;}
+}
+@media(max-width:900px){
+  .pm{padding:0;align-items:stretch;}
+  .pm-box{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;max-height:100vh;border-radius:0;overflow-y:auto;}
+  .pm-media img{max-height:55vh;}
+  .pm-body{padding:28px 24px 32px;overflow:visible;}
+}
+html,body{overflow-x:clip;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--white);}::-webkit-scrollbar-thumb{background:var(--terra-pale);border-radius:4px;}::-webkit-scrollbar-thumb:hover{background:var(--terra);}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div class="countdown" id="countdown" data-deadline="2027-01-04T23:59:59+01:00" role="region" aria-label="Date limite pour signer mon contrat d'alternance" hidden>
+  <p class="cd-text">
+    <span>Il me reste</span>
+    <span class="cd-time" id="cdTime">— j — h — min — s</span>
+    <span class="cd-long">pour signer mon contrat d'alternance.</span>
+    <span class="cd-short">pour signer mon alternance</span>
+    <a class="cd-cta" href="#contact">Me contacter →</a>
+  </p>
+  <button class="cd-close" type="button" id="cdClose" aria-label="Fermer le bandeau"><span class="cd-long">Fermer </span>×</button>
+</div>
+<nav id="nav">
+  <a class="nav-logo" href="#">B.T</a>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#exp">Expériences</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#docs">Documents</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Me contacter</a>
+</nav>
+<section class="hero" id="hero">
+  <div class="hbg1"></div><div class="hbg2"></div><div class="hero-vline"></div>
+  <div class="hero-left">
+    <div class="hero-badge"><span></span>Disponible dès maintenant · Alternance 24 mois</div>
+    <h1 class="hero-name">Belva<em>Tegantchouang</em></h1>
+    <p class="hero-sub">Communication · Influence · Relations Presse</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">Étudiante en M1 Communication, Marketing d’Influence &amp; Relations Presse à l’INSEEC MSc Lyon, je combine créativité, culture digitale et expérience en community management. Je conçois des contenus et stratégies social media en m’appuyant sur les nouveaux usages de l’IA pour renforcer la visibilité, l’engagement et l’image des marques. Je recherche une alternance de 24 mois pour contribuer à des projets de communication digitale, d’influence et d’innovation.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#contact">Me contacter</a>
+      <a class="btn-ghost" href="#exp">Mon parcours</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hcd"></div><div class="hcd2"></div>
+      <div class="hero-avatar" style="padding:0;overflow:hidden;border:3px solid var(--terra-pale);">
+        <img src="photo.jpg" alt="Belva Tegantchouang" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;">
+      </div>
+      <div class="hc-name">Belva Tegantchouang</div>
+      <div class="hc-role">M1 Communication, Marketing d’Influence &amp; Relations Presse · INSEEC MSc Lyon</div>
+      <div class="hc-stats">
+        <div class="stat"><span class="stat-num" data-count="4">0</span><span class="stat-label">Ans d'exp.</span></div>
+        <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">Pays</span></div>
+        <div class="stat"><span class="stat-num" data-count="9">0</span><span class="stat-label">Outils</span></div>
+      </div>
+      <div class="hc-contacts">
+        <a class="cline" href="mailto:belvategantchouang@gmail.com"><span class="cico">✉</span>belvategantchouang@gmail.com</a>
+        <a class="cline" href="tel:+33667788286"><span class="cico">☎</span>+33 6 67 78 82 86</a>
+        <a class="cline" href="https://www.linkedin.com/in/belva-tegantchouang-0b314732a/" target="_blank"><span class="cico" style="font-size:10px;font-weight:600;">in</span>LinkedIn Belva Tegantchouang</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Défiler</span><div class="scroll-arrow"></div></div>
+</section>
+<section class="section section-alt" id="about">
+  <div class="section-intro reveal">
+    <div class="sil">
+      <div class="s-num">01</div>
+      <div><p class="s-label">Profil</p><h2 class="s-title">À propos de moi</h2></div>
+      <div class="s-rule"></div>
+    </div>
+    <p class="s-right">Créativité, stratégie et sens aigu de l'audience</p>
+  </div>
+  <div class="about-grid">
+    <div class="reveal-l">
+      <p class="about-p">Diplômée d'un Bachelor en Community Management à l'INSEEC Paris, j'intègre en février 2027 un M1 Communication, Marketing d’Influence &amp; Relations Presse à l’INSEEC MSc Lyon. Mon parcours mêle créativité, maîtrise des outils digitaux et sens de la stratégie.</p>
+      <p class="about-p">Issue d'un double cursus : génie logiciel au Cameroun puis communication en France — je combine une vision technique et une sensibilité créative pour aborder les projets de marque sous tous les angles.</p>
+      <p class="about-p">Bilingue français (Langue maternelle) avec des notions d'anglais (B2), j'ai travaillé en France et au Cameroun, ce qui m'a forgé une capacité d'adaptation rapide dans des environnements variés.</p>
+      <div class="about-nums">
+        <div class="anum"><div class="n">4+</div><div class="l">Ans d'expérience</div></div>
+        <div class="anum"><div class="n">3</div><div class="l">Pays</div></div>
+        <div class="anum"><div class="n">4</div><div class="l">Postes</div></div>
+        <div class="anum"><div class="n">3</div><div class="l">Certifications</div></div>
+      </div>
+    </div>
+    <div class="reco-wrap reveal-r">
+      <div class="reco-tabs" role="tablist" aria-label="Lettres de recommandation">
+        <button class="reco-tab on" type="button" role="tab" aria-selected="true" data-reco="0">Heracles Conseil</button>
+        <button class="reco-tab" type="button" role="tab" aria-selected="false" data-reco="1">CamerTech Europe</button>
+      </div>
+      <div class="reco-card" data-reco-panel="0">
+        <div class="reco-accent"></div>
+        <p class="reco-text">« Mme Belva Tegantchouang est sérieuse, appliquée et investie dans son travail. Ses qualités tant au niveau du savoir-faire que du savoir-être ont été reconnues dans notre entreprise. Je suis certain qu'une collaboration ne vous apportera que de la satisfaction. »</p>
+        <div class="reco-tags">
+          <span class="reco-tag">Excellent contact</span>
+          <span class="reco-tag">Esprit d'équipe</span>
+          <span class="reco-tag">Rigueur &amp; sérieux</span>
+          <span class="reco-tag">Force de proposition</span>
+        </div>
+        <div class="reco-author">
+          <div class="reco-ava">DG</div>
+          <div>
+            <div class="reco-name">Delber Grady</div>
+            <div class="reco-role">Directeur associé</div>
+            <div class="reco-company">Heracles Conseil France · Paris</div>
+          </div>
+        </div>
+        <a class="dl-btn" href="Lettre.pdf" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger la lettre de recommandation
+        </a>
+      </div>
+      <div class="reco-card" data-reco-panel="1" hidden>
+        <div class="reco-accent"></div>
+        <p class="reco-text">« Belva est une personne sérieuse, rigoureuse et investie, qui a su s'intégrer rapidement à notre équipe et y apporter une réelle valeur ajoutée. Je la recommande sans réserve pour tout stage ou poste dans le domaine de la communication digitale. »</p>
+        <div class="reco-tags">
+          <span class="reco-tag">Sens de l'organisation</span>
+          <span class="reco-tag">Respect des délais</span>
+          <span class="reco-tag">Sens de l'initiative</span>
+          <span class="reco-tag">Adaptabilité</span>
+        </div>
+        <div class="reco-author">
+          <div class="reco-ava">ET</div>
+          <div>
+            <div class="reco-name">Edson Tayoutsop Kanou</div>
+            <div class="reco-role">Président</div>
+            <div class="reco-company">CamerTech Europe · Chelles</div>
+          </div>
+        </div>
+        <a class="dl-btn" href="Lettre_CamerTech.pdf" download>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger la lettre de recommandation
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-dark" id="impact">
+  <div class="section-intro reveal">
+    <div class="sil">
+      <div class="s-num">02</div>
+      <div><p class="s-label">Impact</p><h2 class="s-title">En quelques chiffres</h2></div>
+      <div class="s-rule"></div>
+    </div>
+    <p class="s-right">Des résultats concrets, du contenu à la communauté</p>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-item reveal">
+      <div class="impact-num"><span data-impact="24770">0</span></div>
+      <p class="impact-lbl">Impressions LinkedIn</p>
+      <p class="impact-desc">Générées en organique par 2 publications pour CamerTech Europe.</p>
+    </div>
+    <div class="impact-item reveal d1">
+      <div class="impact-num"><span data-impact="369">0</span></div>
+      <p class="impact-lbl">Likes</p>
+      <p class="impact-desc">Sur ces 2 posts, avec 8 republications.</p>
+    </div>
+    <div class="impact-item reveal d2">
+      <div class="impact-num"><span data-impact="4">0</span><em>+</em></div>
+      <p class="impact-lbl">Ans d'expérience</p>
+      <p class="impact-desc">En communication, community management et design, en France et au Cameroun.</p>
+    </div>
+    <div class="impact-item reveal d3">
+      <div class="impact-num"><span data-impact="12">0</span></div>
+      <p class="impact-lbl">Projets créatifs</p>
+      <p class="impact-desc">Campagnes, influence, branding, vidéo, contenus social media et UX, à découvrir plus bas.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="exp">
+  <div class="section-intro reveal">
+    <div class="sil">
+      <div class="s-num">03</div>
+      <div><p class="s-label">Parcours</p><h2 class="s-title">Expériences professionnelles</h2></div>
+      <div class="s-rule"></div>
+    </div>
+  </div>
+  <div class="exp-timeline">
+    <div class="exp-item reveal">
+      <div class="exp-date-col"><div class="exp-date">Depuis Mars 2026</div><div class="exp-loc">📍 Paris, France</div></div>
+      <div class="exp-content">
+        <div class="exp-dot"></div>
+        <h3 class="exp-role">Community Manager</h3>
+        <div class="exp-company">CamerTech Europe <span class="exp-badge">Bénévole</span><span class="exp-badge reco">✦ Recommandée</span></div>
+        <ul class="exp-tasks"><li>Déploiement de la stratégie de communication digitale multi-plateformes (LinkedIn, X, TikTok, Instagram)</li><li>Création de contenus et gestion éditoriale adaptée aux audiences</li><li>Animation de communauté et optimisation des performances (engagement, croissance, KPI)</li><li>Veille social media et coordination avec les parties prenantes</li></ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-date-col"><div class="exp-date">Avr. 2025 – Sep. 2025</div><div class="exp-loc">📍 France</div></div>
+      <div class="exp-content">
+        <div class="exp-dot"></div>
+        <h3 class="exp-role">Community Manager</h3>
+        <div class="exp-company">Heracles Conseils France <span class="exp-badge">Stage 6 mois</span><span class="exp-badge reco">✦ Recommandée</span></div>
+        <ul class="exp-tasks"><li>Gestion des interactions et développement de la communauté sur Instagram</li><li>Conception de contenus visuels et vidéos pour la marque employeur</li><li>Mise en œuvre de stratégies pour attirer et engager les abonnés</li></ul>
+      </div>
+    </div>
+    <div class="exp-item reveal d1">
+      <div class="exp-date-col"><div class="exp-date">2023 – 2024</div><div class="exp-loc">📍 Cameroun</div></div>
+      <div class="exp-content">
+        <div class="exp-dot"></div>
+        <h3 class="exp-role">Graphic Designer</h3>
+        <div class="exp-company">Vitteck Sarl <span class="exp-badge">Stage</span></div>
+        <ul class="exp-tasks"><li>Création d'éléments graphiques pour les médias sociaux</li><li>Gestion des campagnes publicitaires en ligne</li><li>Participation à la création de contenus visuels pour le site web</li></ul>
+      </div>
+    </div>
+    <div class="exp-item reveal d2">
+      <div class="exp-date-col"><div class="exp-date">2021 – 2022</div><div class="exp-loc">📍 Cameroun</div></div>
+      <div class="exp-content">
+        <div class="exp-dot"></div>
+        <h3 class="exp-role">Assistante en Communication</h3>
+        <div class="exp-company">ICARE Foundation <span class="exp-badge">Stage</span></div>
+        <ul class="exp-tasks"><li>Prospection et distribution de flyers pour la communication externe</li><li>Création de contenus visuels pour les réseaux sociaux</li></ul>
+      </div>
+    </div>
+    <div class="exp-item reveal d3">
+      <div class="exp-date-col"><div class="exp-date">2018 – 2020</div><div class="exp-loc">📍 Cameroun</div></div>
+      <div class="exp-content">
+        <div class="exp-dot"></div>
+        <h3 class="exp-role">Assistante Infographie</h3>
+        <div class="exp-company">TADAF Service <span class="exp-badge">Stage</span></div>
+        <ul class="exp-tasks"><li>Création et mise en place de supports de communication visuelle</li><li>Brainstorming avec l'équipe marketing pour des visuels en accord avec la charte graphique</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="skills">
+  <div class="section-intro reveal">
+    <div class="sil">
+      <div class="s-num">04</div>
+      <div><p class="s-label">Savoir-faire</p><h2 class="s-title">Compétences</h2></div>
+      <div class="s-rule"></div>
+    </div>
+  </div>
+  <div class="skills-layout">
+    <div class="skill-card reveal"><span class="skill-ico">✍️</span><div class="skill-head">Création de contenu</div><ul class="skill-items"><li>Rédaction de posts engageants</li><li>Copywriting &amp; storytelling</li><li>Stratégie éditoriale</li><li>Content planning</li><li>Création de contenus avec l’IA</li>
+      <li>Optimisation de contenus</li></ul></div>
+    <div class="skill-card reveal d1"><span class="skill-ico">🎨</span><div class="skill-head">Design graphique</div><ul class="skill-items"><li>Création de visuels réseaux</li><li>Direction artistique</li><li>Identité visuelle de marque</li><li>Motion design (vidéo courte)</li><li>Montage vidéo &amp; Reels</li>
+      <li>Création de supports digitaux</li></ul></div>
+    <div class="skill-card reveal d2"><span class="skill-ico">📱</span><div class="skill-head">Social Media &amp; Influence</div><ul class="skill-items"><li>Community management</li><li>Marketing d'influence</li><li>Social media strategy</li><li>SMO &amp; analytics</li><li>Veille des tendances digitales</li>
+      <li>Stratégie d’engagement</li>
+      <li>Gestion de campagnes social media</li></ul></div>
+    <div class="skill-card reveal d1"><span class="skill-ico">📣</span><div class="skill-head">Communication</div><ul class="skill-items"><li>Relations presse &amp; médias</li><li>Communication événementielle</li><li>Communication interne</li><li>Relations publiques</li><li>Communication digitale</li>
+      <li>Communication de marque</li>
+      <li>Communication corporate</li></ul></div>
+    <div class="skill-card reveal d2"><span class="skill-ico">📊</span><div class="skill-head">Stratégie digitale</div><ul class="skill-items"><li>Inbound marketing &amp; CRM</li><li>Stratégie digitale &amp; SEO</li><li>Gestion budgétaire</li><li>Planning stratégique</li><li>KPI &amp; reporting</li>
+      <li>Veille concurrentielle</li>
+      <li>Parcours client</li>
+      <li>Acquisition digitale</li></ul></div>
+    <div class="skill-card reveal d3"><span class="skill-ico">🤖</span><div class="skill-head">Tech &amp; No-Code</div><ul class="skill-items"><li>GenAI Tools (certifiée TECHaway)</li><li>No-Code niveau 1 (certifié)</li><li>Google Sheets avancé</li><li>WordPress</li><li>Prompting &amp; IA générative</li>
+      <li>Automatisation des tâches</li>
+      <li>Outils collaboratifs &amp; productivité</li></ul></div>
+  </div>
+  <div class="tools-section reveal">
+    <p class="tools-label">Outils et Technologies</p>
+    <div class="tools-wrap">
+      <span class="tool-chip">Photoshop</span><span class="tool-chip">Illustrator</span><span class="tool-chip">Canva</span><span class="tool-chip">Premiere Pro</span><span class="tool-chip">CapCut</span><span class="tool-chip">InShot</span><span class="tool-chip">WordPress</span><span class="tool-chip">Microsoft Office</span><span class="tool-chip">Google Sheets</span><span class="tool-chip">Notion</span>
+    <span class="tool-chip">Trello</span>
+    <span class="tool-chip">ChatGPT</span>
+    <span class="tool-chip">Outils IA générative</span>
+    </div>
+  </div>
+  <div class="attrs-section reveal">
+    <p class="tools-label">Atouts personnels</p>
+    <div class="attrs-grid">
+      <div class="attr-pill"><span>💡</span>Créativité</div>
+      <div class="attr-pill"><span>🔄</span>Adaptabilité</div>
+      <div class="attr-pill"><span>🤝</span>Esprit d'équipe</div>
+      <div class="attr-pill"><span>⏱</span>Gestion du temps</div>
+      <div class="attr-pill"><span>💬</span>Empathie</div>
+    </div>
+  </div>
+</section>
+<section class="section" id="formation">
+  <div class="section-intro reveal">
+    <div class="sil">
+      <div class="s-num">05</div>
+      <div><p class="s-label">Formation</p><h2 class="s-title">Parcours académique</h2></div>
+      <div class="s-rule"></div>
+    </div>
+  </div>
+  <div class="edu-grid">
+
+  <div class="edu-card main reveal">
+    <p class="edu-date">Rentrée février 2027</p>
+    <h3 class="edu-degree">M1 Communication, Marketing d’Influence &amp; Relations Presse</h3>
+    <p class="edu-school">INSEEC MSc Lyon</p>
+    <div class="edu-tags">
+      <span class="edu-tag">Communication digitale</span>
+      <span class="edu-tag">Marketing d’influence</span>
+      <span class="edu-tag">Stratégie social media</span>
+      <span class="edu-tag">Relations presse</span>
+      <span class="edu-tag">Création de contenu</span>
+      <span class="edu-tag">Stratégie de communication</span>
+      <span class="edu-tag">Gestion de projets digitaux</span>
+    </div>
+  </div>
+
+  <div class="edu-card reveal d1">
+    <p class="edu-date">Sep. 2024 – Août 2025</p>
+    <h3 class="edu-degree">Bachelor  Community Management &amp; Réseaux Sociaux</h3>
+    <p class="edu-school">INSEEC Bachelor Paris</p>
+    <div class="edu-tags">
+      <span class="edu-tag">Community Management</span>
+      <span class="edu-tag">Stratégie social media</span>
+      <span class="edu-tag">Création de contenu</span>
+      <span class="edu-tag">Inbound Marketing</span>
+      <span class="edu-tag">Emailing</span>
+      <span class="edu-tag">UX Design</span>
+      <span class="edu-tag">Suite Adobe</span>
+    </div>
+  </div>
+
+  <div class="edu-card reveal d2">
+    <p class="edu-date">Juillet 2025</p>
+    <h3 class="edu-degree">Structuring Data &amp; Exploring GenAI Tools</h3>
+    <p class="edu-school">TECHaway France</p>
+    <div class="edu-tags">
+      <span class="edu-tag">Intelligence artificielle</span>
+      <span class="edu-tag">GenAI</span>
+      <span class="edu-tag">Data structuring</span>
+      <span class="edu-tag">No-Code</span>
+    </div>
+  </div>
+
+  <div class="edu-card reveal d3">
+    <p class="edu-date">Octobre 2020 – Octobre 2023</p>
+    <h3 class="edu-degree">Ingénieur des travaux informatique &amp; Licence Professionnelle Génie Logiciel</h3>
+    <p class="edu-school">IAI Cameroun</p>
+    <div class="edu-tags">
+      <span class="edu-tag">Développement logiciel</span>
+      <span class="edu-tag">Informatique</span>
+      <span class="edu-tag">Technologies digitales</span>
+    </div>
+  </div>
+
+</div>
+  <h3 class="certs-title reveal">Certifications</h3>
+  <div class="certs-grid">
+    <div class="cert-card reveal"><span class="cert-ico">🏆</span><div><div class="cert-name">Google Sheets Marketing</div><div class="cert-date">Décembre 2024 · INSEEC Bachelor</div></div></div>
+    <div class="cert-card reveal d1"><span class="cert-ico">🏆</span><div><div class="cert-name">No-Code — TechAway Niveau 1</div><div class="cert-date">Février 2025 · INSEEC Bachelor</div></div></div>
+    <div class="cert-card reveal d2"><span class="cert-ico">🏆</span><div><div class="cert-name">Google Sheets No-Code</div><div class="cert-date">Novembre 2024 · INSEEC Bachelor</div></div></div>
+  </div>
+</section>
+<section class="section projects-section" id="projets">
+  <div class="section-intro reveal">
+    <div class="sil">
+      <div class="s-num">06</div>
+      <div><p class="s-label">Créations</p><h2 class="s-title">Mes projets</h2></div>
+      <div class="s-rule"></div>
+    </div>
+    <p class="s-right">Design graphique, campagnes réseaux &amp; identités visuelles</p>
+  </div>
+  <div class="proj-filters reveal">
+    <button class="proj-filter active" onclick="filterProj('all',this)">Tous</button>
+    <button class="proj-filter" onclick="filterProj('social',this)">Social Media</button>
+    <button class="proj-filter" onclick="filterProj('branding',this)">Branding</button>
+    <button class="proj-filter" onclick="filterProj('ux',this)">UX / App</button>
+    <button class="proj-filter" onclick="filterProj('campagne',this)">Campagne</button>
+    <button class="proj-filter" onclick="filterProj('content',this)">Content</button>
+    <button class="proj-filter" onclick="filterProj('influence',this)">Influence</button>
+    <button class="proj-filter" onclick="filterProj('video',this)">Vidéo</button>
+  </div>
+  <div class="proj-grid" id="projGrid">
+    <div class="proj-card proj-featured reveal" data-cat="branding campagne video">
+      <div class="proj-img-wrap">
+        <img src="fruvia/poster.jpg" alt="Fruvia — bouteille de jus d'orange et slogan « le fruit de vos beaux moments »">
+        <span class="proj-play"><i>▶</i> Spot vidéo · 30 s</span>
+        <div class="proj-overlay"><span class="proj-overlay-tag">Branding · Vidéo</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Projet personnel · Branding · Spot vidéo</p>
+        <h3 class="proj-title">Fruvia — Création de marque &amp; spot publicitaire 30 s</h3>
+        <p class="proj-desc">Création de A à Z d'une marque fictive de jus de fruits : nom, identité visuelle, packaging pour 4 saveurs, puis lancement avec un spot de 30 secondes en motion design et 3D. Un projet personnel mené seule, de la stratégie à la post-production.</p>
+        <div class="proj-tags"><span class="proj-tag">Stratégie de marque</span><span class="proj-tag">Direction artistique</span><span class="proj-tag">Blender 3D</span><span class="proj-tag">Motion design</span><span class="proj-tag">IA générative</span><span class="proj-tag">Montage vidéo</span><span class="proj-tag">Canva</span></div>
+      </div>
+      <ul class="proj-gallery" hidden>
+        <li data-video="fruvia/spot-fruvia.mp4" data-poster="fruvia/poster.jpg" data-label="Le spot — 30 s"></li>
+        <li data-img="fruvia/identite.jpg" data-label="Identité visuelle"></li>
+        <li data-img="fruvia/gamme.jpg" data-label="La gamme : 4 saveurs"></li>
+        <li data-img="fruvia/bouteille.jpg" data-label="La bouteille"></li>
+        <li data-img="fruvia/etiquette-orange.jpg" data-label="Étiquette Orange"></li>
+        <li data-img="fruvia/etiquette-mangue.jpg" data-label="Étiquette Mangue"></li>
+        <li data-img="fruvia/etiquette-ananas.jpg" data-label="Étiquette Ananas"></li>
+        <li data-img="fruvia/etiquette-fruits-rouges.jpg" data-label="Étiquette Fruits rouges"></li>
+        <li data-img="fruvia/spot-matin.jpg" data-label="Spot : le matin"></li>
+        <li data-img="fruvia/spot-partage.jpg" data-label="Spot : le partage"></li>
+        <li data-img="fruvia/coulisses-3d.jpg" data-label="Coulisses : bouteille 3D"></li>
+        <li data-img="fruvia/coulisses-motion.jpg" data-label="Coulisses : motion design"></li>
+        <li data-img="fruvia/coulisses-flat.jpg" data-label="Coulisses : illustration flat"></li>
+        <li data-img="fruvia/coulisses-typo.jpg" data-label="Coulisses : typographie animée"></li>
+      </ul>
+      <div class="proj-details" hidden>
+        <h4>Le défi</h4>
+        <p>Imaginer de A à Z une marque de jus de fruits fictive, puis la lancer avec un spot publicitaire de 30 secondes : nom et identité (logo, couleurs, typographie, ton), packaging pour 4 saveurs, et spot vidéo.</p>
+        <h4>L'idée</h4>
+        <p>« Le premier verre du matin, c'est souvent le premier moment qu'on partage. » D'où la signature <strong>Fruvia — le fruit de vos beaux moments</strong>. Un ton solaire, chaleureux et familial, pour les familles et les jeunes actifs de 25 à 45 ans.</p>
+        <h4>Le packaging</h4>
+        <p>Une étiquette crème commune et une couleur par saveur (orange, mangue, ananas, fruits rouges) : la gamme se reconnaît d'un coup d'œil.</p>
+        <h4>Le spot en 3 temps</h4>
+        <ul class="pm-steps">
+          <li><b>0–9 s</b><span><strong>Le matin</strong> : soleil, fruits, couleurs des 4 saveurs</span></li>
+          <li><b>9–25 s</b><span><strong>Le partage</strong> : le verre, la famille, on trinque</span></li>
+          <li><b>25–30 s</b><span><strong>La signature</strong> : la bouteille, le logo, le slogan</span></li>
+        </ul>
+        <h4>Dans les coulisses</h4>
+        <p>Un spot 100 % fait maison : bouteilles modélisées en 3D, fruits illustrés en style flat, typographie animée aux couleurs de la marque, montage rythmé avec voix off et sound design. Trois pistes testées avant le choix final : images réelles, images IA, motion design.</p>
+      </div>
+    </div>
+    <div class="proj-card reveal" data-cat="branding campagne influence">
+      <div class="proj-img-wrap">
+        <img src="dairva/atelier.jpg" alt="Maison Dairva — sac Dairva 01 en cuir cognac entouré d'outils de maroquinier">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Influence · Branding</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Projet personnel · Marketing d'influence · IA</p>
+        <h3 class="proj-title">Maison Dairva — Campagne d'influence hybride « Fait main, dit vrai »</h3>
+        <p class="proj-desc">Création d'une maison de maroquinerie lyonnaise fictive et de la campagne de lancement de son premier sac, le Dairva 01 : 5 créatrices mode portent le vrai sac, l'IA imagine les décors, et chaque contenu dit clairement ce qui est fait main et ce qui est fait par l'IA.</p>
+        <div class="proj-tags"><span class="proj-tag">Stratégie d'influence</span><span class="proj-tag">IA générative</span><span class="proj-tag">Branding</span><span class="proj-tag">Charte éthique</span><span class="proj-tag">Brief créatif</span><span class="proj-tag">KPI</span></div>
+      </div>
+      <ul class="proj-gallery" hidden>
+        <li data-img="dairva/flyer.jpg" data-label="Flyer d'ouverture"></li>
+        <li data-img="dairva/logo.jpg" data-label="Logo Maison Dairva"></li>
+        <li data-img="dairva/sac-porte.jpg" data-label="Univers visuel : le sac porté"></li>
+        <li data-img="dairva/atelier.jpg" data-label="Univers visuel : l'atelier"></li>
+        <li data-img="dairva/teasing-decor.jpg" data-label="Teasing : décor imaginé par IA, sac réel"></li>
+        <li data-img="dairva/rapport-couverture.jpg" data-label="Le dossier de campagne"></li>
+      </ul>
+      <div class="proj-details" hidden>
+        <h4>Le contexte</h4>
+        <p>Maison Dairva est une petite maison lyonnaise de maroquinerie artisanale, imaginée de A à Z : nom, logo monogramme, univers visuel. Elle lance son premier sac, <strong>le Dairva 01</strong>, en trois coloris (Cognac, Ébène, Sable), proposé à <strong>50 € en prix de lancement</strong>, avec un budget serré et une première série à écouler.</p>
+        <h4>L'insight</h4>
+        <p>« Les marques de mode me montrent des photos parfaites que je ne crois plus. Je veux voir le sac porté dans la vraie vie. » D'où le concept <strong>« Fait main, dit vrai »</strong> : la transparence devient un signe de qualité, comme une étiquette de maroquinerie.</p>
+        <h4>Le dispositif en 3 temps</h4>
+        <ul class="pm-steps">
+          <li><b>Sem. 1</b><span><strong>Teasing</strong> : le vrai sac photographié puis intégré dans des décors imaginés par IA, mention visible</span></li>
+          <li><b>Sem. 2–4</b><span><strong>Lancement</strong> : 5 créatrices lyonnaises (3 000 à 20 000 abonnées) portent le sac 10 jours et donnent leur avis réel</span></li>
+          <li><b>Sem. 5–6</b><span><strong>Amplification</strong> : tournage à l'atelier, live avec la fondatrice, marché de créateurs, carrousel « fait main vs IA »</span></li>
+        </ul>
+        <h4>Humain + IA, avec des règles</h4>
+        <p>L'IA crée les décors et décline les formats ; les créatrices portent le sac, choisissent leur ton et leur montage. Interdit à l'IA : mannequin virtuel, sac modifié, faux avis, clonage de voix ou d'image. Une <strong>charte de transparence en 7 engagements</strong>, alignée sur la loi Influenceurs et l'AI Act européen, est annexée au contrat de chaque créatrice.</p>
+        <h4>Objectifs et pilotage</h4>
+        <p>Sur 6 semaines : <strong>40 000 comptes</strong> touchés, <strong>6 %</strong> d'engagement minimum, <strong>1 000</strong> nouveaux abonnés, <strong>85 %</strong> de commentaires positifs ou neutres sur la transparence, pour un budget de <strong>1 900 €</strong>. Le livrable comprend aussi une grille de sélection des créatrices notée sur 100 et un tableau de mesure qui suit à la fois la performance et la confiance.</p>
+      </div>
+    </div>
+    <div class="proj-card reveal" data-cat="social campagne">
+      <div class="proj-img-wrap">
+        <img src="projet1.png" alt="Belva Délice — Post réseaux sociaux">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Social Media</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Social Media · Campagne produit</p>
+        <h3 class="proj-title">Belva Délice — « Pick Your Favourite »</h3>
+        <p class="proj-desc">Conception d'un visuel engageant pour une marque de glaces artisanale. Le post joue sur l'interactivité et l'émotion avec un format dynamique « choisissez votre parfum », combinant typographie expressive, mise en scène enfantine et copywriting accrocheur en français et en anglais.</p>
+        <div class="proj-tags"><span class="proj-tag">Canva / Photoshop</span><span class="proj-tag">Copywriting</span><span class="proj-tag">Engagement</span><span class="proj-tag">Brand Content</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal d1" data-cat="social campagne">
+      <div class="proj-img-wrap">
+        <img src="projet7.png" alt="Sublima — Post Instagram Dermalogica">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Campagne Promo</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Social Media · Campagne promotionnelle</p>
+        <h3 class="proj-title">Sublima × Dermalogica — Offre -20%</h3>
+        <p class="proj-desc">Création d'un post Instagram pour le centre de beauté Sublima, mettant en avant une offre spéciale de -20% sur la gamme Dermalogica. Le visuel mêle ton luxueux (violet profond, or), mise en avant produit et intégration d'une experte, pour renforcer la crédibilité et susciter l'acte d'achat.</p>
+        <div class="proj-tags"><span class="proj-tag">Photoshop</span><span class="proj-tag">Direction artistique</span><span class="proj-tag">Promotion</span><span class="proj-tag">Beauté / Luxe</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal d2" data-cat="social content">
+      <div class="proj-img-wrap">
+        <img src="projet11.png" alt="CamerTech Europe — Publication Richard-Nadine Etoundi">
+        <div class="proj-overlay">
+          <span class="proj-overlay-tag">Content</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Social Media · Content · LinkedIn</p>
+        <h3 class="proj-title">CamerTech Europe — Richard-Nadine Etoundi</h3>
+        <p class="proj-desc">
+          Création et publication d’un contenu LinkedIn mettant en lumière les
+          talents africains dans la tech. Cette publication a généré 198 likes,
+          4 commentaires et 3 republications, pour un total de 11 987 impressions
+          organiques. Elle constitue la publication ayant obtenu le meilleur
+          engagement parmi les contenus sélectionnés.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Community Management</span>
+          <span class="proj-tag">Content Creation</span>
+          <span class="proj-tag">LinkedIn</span>
+          <span class="proj-tag">198 likes</span>
+          <span class="proj-tag">11 987 impressions</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card reveal" data-cat="campagne">
+      <div class="proj-img-wrap">
+        <img src="projet2.png" alt="Eclat Instantané — Visuel Sublima">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Visuel publicitaire</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Publicité · Cosmétique</p>
+        <h3 class="proj-title">Sublima — Éclat Instantané avec Dermalogica</h3>
+        <p class="proj-desc">Affiche publicitaire plein format pour la marque Sublima. Travail de mise en page haut de gamme avec hiérarchie visuelle forte, palette violet &amp; or, intégration produit soignée et bande de prix impactante. Un visuel conçu pour convertir tout en restant dans l'univers premium de la marque.</p>
+        <div class="proj-tags"><span class="proj-tag">Illustrator</span><span class="proj-tag">Mise en page</span><span class="proj-tag">Cosmétique</span><span class="proj-tag">Premium</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal d1" data-cat="branding">
+      <div class="proj-img-wrap">
+        <img src="projet6.png" alt="Miel Montsouris — Logo">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Identité visuelle</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Branding · Identité visuelle</p>
+        <h3 class="proj-title">Miel Montsouris — Logo &amp; Identité</h3>
+        <p class="proj-desc">Création du logo pour la marque artisanale « Miel Montsouris, depuis 2001 ». L'emblème représente une abeille stylisée intégrée dans un cercle solaire jaune vif, alliant modernité et authenticité. La typographie calligraphique du nom apporte chaleur et caractère à cette marque locale enracinée dans son territoire.</p>
+        <div class="proj-tags"><span class="proj-tag">Illustrator</span><span class="proj-tag">Logo Design</span><span class="proj-tag">Artisanat</span><span class="proj-tag">Identité de marque</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal d2" data-cat="social content">
+      <div class="proj-img-wrap">
+        <img src="projet12.png" alt="CamerTech Europe — Publication Steve Elanga">
+        <div class="proj-overlay">
+          <span class="proj-overlay-tag">Content</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Social Media · Content · LinkedIn</p>
+        <h3 class="proj-title">CamerTech Europe — Steve Elanga</h3>
+        <p class="proj-desc">
+          Création et publication d’un contenu LinkedIn autour de la data et de
+          l’innovation. Cette publication a obtenu 171 likes, 2 commentaires et
+          5 republications, pour un total de 12 783 impressions. Elle constitue
+          la publication ayant obtenu la meilleure visibilité parmi les contenus
+          sélectionnés.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Community Management</span>
+          <span class="proj-tag">Content Creation</span>
+          <span class="proj-tag">LinkedIn</span>
+          <span class="proj-tag">171 likes</span>
+          <span class="proj-tag">12 783 impressions</span>
+        </div>
+      </div>
+    </div>
+    <div class="proj-card reveal" data-cat="social branding">
+      <div class="proj-img-wrap">
+        <img src="projet4.png" alt="Kim Art Beauty — Post Instagram">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Social Media</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Social Media · Beauté &amp; Bien-être</p>
+        <h3 class="proj-title">Kim &amp; Art Beauty — Présentation des services</h3>
+        <p class="proj-desc">Post Instagram structuré pour le salon Kim &amp; Art Beauty By Jossy, présentant l'ensemble des prestations : coiffure africaine, ongles, make-up et soins complémentaires. Mise en page soignée avec découpe circulaire de photo, palette rose-violet et lisibilité optimisée pour les réseaux sociaux.</p>
+        <div class="proj-tags"><span class="proj-tag">Canva</span><span class="proj-tag">Community Management</span><span class="proj-tag">Beauté</span><span class="proj-tag">Afrique</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal d1" data-cat="campagne branding influence">
+      <div class="proj-img-wrap">
+        <img src="projet5.png" alt="Milka — Moodboard stratégie d'influence">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Stratégie d'influence</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Marketing d'influence · Moodboard</p>
+        <h3 class="proj-title">Milka — Stratégie d'influence &amp; Moodboard</h3>
+        <p class="proj-desc">Conception d'un moodboard stratégique pour une campagne d'influence Milka, intégrant une sélection d'ambassadrice (Indira Ama), une palette de couleurs de marque (violet, lait, chocolat, vert), une ambiance émotionnelle autour du partage et des produits phares. Un travail de planification créative complet, du brief au concept visuel.</p>
+        <div class="proj-tags"><span class="proj-tag">Marketing d'influence</span><span class="proj-tag">Moodboard</span><span class="proj-tag">Casting</span><span class="proj-tag">Stratégie</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal d2" data-cat="social campagne">
+      <div class="proj-img-wrap">
+        <img src="projet8.png" alt="Thai Wellness — Carousel Instagram">
+        <div class="proj-overlay"><span class="proj-overlay-tag">Carousel Instagram</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">Social Media · Bien-être &amp; Massage</p>
+        <h3 class="proj-title">Thai Wellness — Présentation des soins</h3>
+        <p class="proj-desc">Création d'un carousel Instagram pour Thai Wellness mettant en valeur les 4 types de massages proposés : anti-migraine, aux herbes thaïlandaises, sportif et thai traditionnel. Le visuel joue sur une ambiance chaude et sensorielle grâce à des photos soigneusement sélectionnées et une mise en page immersive qui donne envie de réserver.</p>
+        <div class="proj-tags"><span class="proj-tag">Canva</span><span class="proj-tag">Carousel</span><span class="proj-tag">Bien-être</span><span class="proj-tag">Storytelling visuel</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal" data-cat="ux">
+      <div class="proj-img-wrap">
+        <img src="projet3.png" alt="Menteemee — Interface mobile">
+        <div class="proj-overlay"><span class="proj-overlay-tag">UI Design</span></div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-cat">UX/UI Design · Application mobile</p>
+        <h3 class="proj-title">Menteemee — Interface de connexion mobile</h3>
+        <p class="proj-desc">Conception de la page de connexion pour l'application mobile Menteemee, une plateforme d'accompagnement et de mentorat. Design épuré et accessible avec illustration pédagogique, formulaire clair, et identité graphique bleu-blanc rassurante. Ce projet démontre une maîtrise de l'UX Design et des principes d'ergonomie mobile.</p>
+        <div class="proj-tags"><span class="proj-tag">UX Design</span><span class="proj-tag">Figma / Canva</span><span class="proj-tag">App Mobile</span><span class="proj-tag">Mentorat</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section download-section" id="docs">
+  <div class="section-intro reveal">
+    <div class="sil">
+      <div class="s-num">07</div>
+      <div><p class="s-label">Documents</p><h2 class="s-title">Télécharger mes fichiers</h2></div>
+      <div class="s-rule"></div>
+    </div>
+  </div>
+  <div class="dl-grid">
+    <div class="dl-card reveal">
+      <div class="dl-card-icon">📄</div>
+      <div class="dl-card-title">Curriculum Vitæ</div>
+      <div class="dl-card-desc">Découvrez mon parcours, mes compétences et mes formations en Communication Digitale et marketing Digital.</div>
+      <a class="dl-card-btn" href="CV_Belva_Tegantchouang.pdf" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger le CV
+      </a>
+      <p class="dl-note">Format PDF · Alternante en Communication, Influence &amp; Relations Presse</p>
+    </div>
+    <div class="dl-card reveal d2">
+      <div class="dl-card-icon">✉️</div>
+      <div class="dl-card-title">Lettre de recommandation</div>
+      <div class="dl-card-desc">Lettre rédigée par M. Delber Grady, Directeur associé d'Heracles Conseil France, suite à mon stage de 6 mois en tant que Community Manager.</div>
+      <a class="dl-card-btn" href="Lettre.pdf" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger la lettre
+      </a>
+      <p class="dl-note">Format PDF · Heracles Conseil France · Juillet 2025</p>
+    </div>
+    <div class="dl-card reveal d3">
+      <div class="dl-card-icon">🤝</div>
+      <div class="dl-card-title">Lettre de recommandation</div>
+      <div class="dl-card-desc">Lettre rédigée par M. Edson Tayoutsop Kanou, Président de CamerTech Europe, où je gère la communication digitale et les contenus de l'association.</div>
+      <a class="dl-card-btn" href="Lettre_CamerTech.pdf" download>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger la lettre
+      </a>
+      <p class="dl-note">Format PDF · CamerTech Europe · Août 2026</p>
+    </div>
+  </div>
+</section>
+<section class="section contact-section section-alt" id="contact">
+  <div class="section-intro reveal" style="justify-content:center;">
+    <div class="sil" style="justify-content:center;">
+      <div class="s-num">08</div>
+      <div><p class="s-label">Contact</p><h2 class="s-title">Travaillons ensemble</h2></div>
+    </div>
+  </div>
+  <div class="contact-hero reveal">
+    <p class="contact-lead">Passionnée, rigoureuse et créative — je suis prête à m'investir dans vos projets dès aujourd'hui.</p>
+    <div class="avail-badge"><span class="avail-dot"></span>Disponible dès maintenant</div>
+  </div>
+  <div class="contact-grid reveal">
+    <a class="contact-card" href="mailto:belvategantchouang@gmail.com"><div class="contact-card-ico">✉️</div><div><div class="contact-card-lbl">Email</div><div class="contact-card-val">belvategantchouang@gmail.com</div></div></a>
+    <a class="contact-card" href="tel:+33667788286"><div class="contact-card-ico">📞</div><div><div class="contact-card-lbl">Téléphone</div><div class="contact-card-val">+33 6 67 78 82 86</div></div></a>
+    <a class="contact-card" href="https://www.linkedin.com/in/belva-tegantchouang-0b314732a/" target="_blank"><div class="contact-card-ico">💼</div><div><div class="contact-card-lbl">LinkedIn</div><div class="contact-card-val">Belva Tegantchouang</div></div></a>
+    <div class="contact-card" style="cursor:default;"><div class="contact-card-ico">📍</div><div><div class="contact-card-lbl">Mobile dans toute</div><div class="contact-card-val">la France</div></div></div>
+  </div>
+  <div class="avail-block reveal">
+    <div class="avail-title">Mes disponibilités</div>
+    <div class="avail-rows">
+      <div class="avail-row"><div class="avail-ico">📅</div><span><strong>Dès maintenant</strong> — Alternance rythmée 3 jours en entreprise / 2 jours à l'école</span></div>
+      <div class="avail-row"><div class="avail-ico">🚀</div><span>Contrat d'alternance de <strong>24 mois</strong>, signature idéalement avant le <strong>4 janvier 2027</strong></span></div>
+      <div class="avail-row"><div class="avail-ico">📍</div><span>Zone géographique : <strong>Mobile dans toute la France</strong></span></div>
+    </div>
+  </div>
+</section>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+  <div class="pm-box">
+    <button class="pm-close" type="button" id="pmClose" aria-label="Fermer">×</button>
+    <div class="pm-media">
+      <div class="pm-stage" id="pmStage"></div>
+      <div class="pm-gal" id="pmGal" hidden>
+        <p class="pm-gal-lbl" id="pmGalLbl"></p>
+        <div class="pm-thumbs" id="pmThumbs"></div>
+      </div>
+    </div>
+    <div class="pm-body">
+      <div class="pm-count" id="pmCount"></div>
+      <p class="pm-cat" id="pmCat"></p>
+      <h3 class="pm-title" id="pmTitle"></h3>
+      <p class="pm-desc" id="pmDesc"></p>
+      <div class="pm-details" id="pmDetails" hidden></div>
+      <div class="pm-tags" id="pmTags"></div>
+      <div class="pm-nav">
+        <button type="button" id="pmPrev">← Précédent</button>
+        <button type="button" id="pmNext">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <span class="footer-logo">Belva Tegantchouang</span>
+  <span class="footer-copy">M1 Communication, Marketing d’Influence &amp; Relations Presse · INSEEC MSc Lyon · © 2026</span>
+</footer>
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.skill-card,.contact-card,.dl-card,.edu-card,.cert-card,.attr-pill,.tool-chip').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>40));
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+function filterProj(cat, btn) {
+  document.querySelectorAll('.proj-filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-card').forEach(card=>{
+    const cats = card.dataset.cat || '';
+    if(cat==='all' || cats.includes(cat)){
+      card.classList.remove('hidden');
+      card.style.animation='none';
+      card.offsetHeight;
+      card.style.animation='';
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+document.querySelectorAll('.proj-card,.proj-filter').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const co=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const target=+el.dataset.count;let start=0;const dur=1200;
+        const step=ts=>{if(!start)start=ts;const p=Math.min((ts-start)/dur,1);el.textContent=Math.floor(p*target)+(p>=1?'+':'');if(p<1)requestAnimationFrame(step);};
+        requestAnimationFrame(step);co.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  co.observe(el);
+});
+/* Compteurs de la section Impact (format français : 24 770) */
+const fmt=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ');
+document.querySelectorAll('[data-impact]').forEach(el=>{
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const target=+el.dataset.impact;let start=0;const dur=1600;
+      const step=ts=>{if(!start)start=ts;const p=Math.min((ts-start)/dur,1);const ease=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(ease*target));if(p<1)requestAnimationFrame(step);};
+      requestAnimationFrame(step);io.unobserve(el);
+    });
+  },{threshold:.4});
+  io.observe(el);
+});
+/* Fenêtre de présentation des projets */
+(function(){
+  const pm=document.getElementById('pm');
+  const $=id=>document.getElementById(id);
+  const cards=[...document.querySelectorAll('.proj-card')];
+  let list=[],idx=0,lastFocus=null;
+  cards.forEach(card=>{
+    card.setAttribute('tabindex','0');
+    card.setAttribute('role','button');
+    const more=document.createElement('span');
+    more.className='proj-more';more.textContent='Voir le projet';
+    card.querySelector('.proj-body').appendChild(more);
+    card.setAttribute('aria-label','Voir le projet : '+card.querySelector('.proj-title').textContent.trim());
+    card.addEventListener('click',()=>open(card));
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(card);}});
+  });
+  const stage=$('pmStage'),box=pm.querySelector('.pm-box');
+  function stopMedia(){stage.querySelectorAll('video').forEach(v=>v.pause());}
+  function show(item,alt){
+    stopMedia();stage.innerHTML='';stage.classList.toggle('is-video',!!item.video);
+    if(item.video){
+      const v=document.createElement('video');
+      v.src=item.video;v.poster=item.poster||'';v.controls=true;v.playsInline=true;v.preload='metadata';
+      v.setAttribute('aria-label',item.label||alt);
+      stage.appendChild(v);
+    }else{
+      const i=document.createElement('img');i.src=item.img;i.alt=item.label||alt;stage.appendChild(i);
+    }
+    $('pmGalLbl').textContent=item.label||'';
+  }
+  function fill(){
+    const c=list[idx],img=c.querySelector('.proj-img-wrap img');
+    const gal=[...c.querySelectorAll('.proj-gallery li')].map(li=>({video:li.dataset.video,poster:li.dataset.poster,img:li.dataset.img,label:li.dataset.label}));
+    const thumbs=$('pmThumbs');thumbs.innerHTML='';
+    box.classList.toggle('wide',gal.length>0);
+    pm.classList.toggle('pm-has-gal',gal.length>1);
+    $('pmGal').hidden=gal.length<2;
+    if(gal.length){
+      gal.forEach((g,k)=>{
+        const b=document.createElement('button');b.type='button';b.className=g.video?'vid':'';
+        b.setAttribute('aria-label',g.label||('Média '+(k+1)));
+        const t=document.createElement('img');t.src=g.video?g.poster:g.img;t.alt='';b.appendChild(t);
+        b.addEventListener('click',()=>{thumbs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(g,img.alt);});
+        b.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+        b.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+        thumbs.appendChild(b);
+      });
+      thumbs.firstChild.classList.add('on');show(gal[0],img.alt);
+    }else show({img:img.getAttribute('src')},img.alt);
+    const det=c.querySelector('.proj-details');
+    $('pmDetails').hidden=!det;$('pmDetails').innerHTML=det?det.innerHTML:'';
+    $('pmCount').textContent=String(idx+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+    $('pmCat').textContent=c.querySelector('.proj-cat').textContent;
+    $('pmTitle').textContent=c.querySelector('.proj-title').textContent;
+    $('pmDesc').textContent=c.querySelector('.proj-desc').textContent.replace(/\s+/g,' ').trim();
+    $('pmTags').innerHTML='';
+    c.querySelectorAll('.proj-tag').forEach(t=>{const s=document.createElement('span');s.textContent=t.textContent;$('pmTags').appendChild(s);});
+    const multi=list.length>1;$('pmPrev').style.display=$('pmNext').style.display=multi?'':'none';
+  }
+  function open(card){
+    list=cards.filter(c=>!c.classList.contains('hidden'));
+    idx=list.indexOf(card);lastFocus=card;fill();
+    pm.classList.add('open');pm.setAttribute('aria-hidden','false');document.body.classList.add('pm-lock');
+    $('pmClose').focus();
+  }
+  function close(){
+    stopMedia();
+    pm.classList.remove('open');pm.setAttribute('aria-hidden','true');document.body.classList.remove('pm-lock');
+    if(lastFocus)lastFocus.focus({preventScroll:true});
+  }
+  const go=d=>{idx=(idx+d+list.length)%list.length;fill();pm.querySelector('.pm-body').scrollTop=0;box.scrollTop=0;};
+  $('pmClose').addEventListener('click',close);
+  $('pmPrev').addEventListener('click',()=>go(-1));
+  $('pmNext').addEventListener('click',()=>go(1));
+  pm.addEventListener('click',e=>{if(e.target===pm)close();});
+  document.addEventListener('keydown',e=>{
+    if(!pm.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.target.tagName==='VIDEO')return;
+    else if(e.key==='ArrowRight')go(1);
+    else if(e.key==='ArrowLeft')go(-1);
+  });
+  pm.querySelectorAll('button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+  });
+})();
+/* Onglets des lettres de recommandation */
+document.querySelectorAll('.reco-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.reco-tab').forEach(t=>{t.classList.toggle('on',t===tab);t.setAttribute('aria-selected',t===tab);});
+    document.querySelectorAll('[data-reco-panel]').forEach(p=>{
+      const show=p.dataset.recoPanel===tab.dataset.reco;p.hidden=!show;
+      if(show){p.classList.remove('fade-in');void p.offsetWidth;p.classList.add('fade-in');}
+    });
+  });
+  tab.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  tab.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+/* Bandeau compte à rebours */
+(function(){
+  const bar=document.getElementById('countdown'),out=document.getElementById('cdTime');
+  if(!bar)return;
+  const deadline=new Date(bar.dataset.deadline).getTime();
+  const root=document.documentElement;
+  let closed=false;
+  try{closed=sessionStorage.getItem('cdClosed')==='1';}catch(e){}
+  if(closed||Date.now()>=deadline)return;
+  const setH=()=>root.style.setProperty('--cd-h',bar.classList.contains('is-hidden')?'0px':bar.offsetHeight+'px');
+  const pad=n=>String(n).padStart(2,'0');
+  let timer;
+  const tick=()=>{
+    const diff=deadline-Date.now();
+    if(diff<=0){hide();return;}
+    const s=Math.floor(diff/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+    out.textContent=`${d} j ${pad(h)} h ${pad(m)} min ${pad(sec)} s`;
+  };
+  const hide=()=>{clearInterval(timer);bar.classList.add('is-hidden');setH();};
+  bar.hidden=false;tick();setH();
+  timer=setInterval(tick,1000);
+  window.addEventListener('resize',setH);
+  document.getElementById('cdClose').addEventListener('click',()=>{try{sessionStorage.setItem('cdClosed','1');}catch(e){}hide();});
+  bar.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+  });
+})();
+</script>
+</body>
+</html>
+ 
